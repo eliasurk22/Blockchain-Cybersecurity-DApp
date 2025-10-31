@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Music Copyright DApp</title>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <script src="app.js" defer></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #fafafa; }
+        input, button { margin: 5px 0; padding: 6px 10px; font-size: 14px; }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; background: white; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        h1, h2, h3 { color: #333; }
+    </style>
+</head>
+<body>
+    <h1>🎵 Music Copyright DApp</h1>
+
+    <h2>Register Song</h2>
+    <input type="text" id="songTitle" placeholder="Song Title"><br>
+    <input type="text" id="ipfsHash" placeholder="IPFS Hash"><br>
+    <button id="addSongBtn" onclick="registerSong()">Register Song</button>
+
+    <h2>Verify Song Ownership</h2>
+    <input type="number" id="songId" placeholder="Song ID"><br>
+    <button id="verifySongBtn" onclick="verifySong()">Verify Ownership</button>
+
+    <h3>Result:</h3>
+    <pre id="result">Waiting for contract initialization...</pre>
+
+    <h2>All Songs</h2>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Title</th><th>Owner</th><th>Timestamp</th></tr>
+        </thead>
+        <tbody id="songTable"></tbody>
+    </table>
+</body>
+</html>
